@@ -1,5 +1,10 @@
 import { initializeApp } from "firebase/app";
-import { connectAuthEmulator, getAuth } from "firebase/auth";
+import {
+  browserPopupRedirectResolver,
+  browserSessionPersistence,
+  connectAuthEmulator,
+  initializeAuth,
+} from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore/lite";
 
 // Inicialização única do Firebase. Somente src/services/ deve importar este módulo.
@@ -24,7 +29,13 @@ if (ausentes.length > 0) {
 }
 
 export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+// Login por aba: vale só na aba em que a pessoa entrou (sobrevive a recarregar) e some ao fechá-la.
+// O padrão do Firebase (browserLocalPersistence) compartilharia o login entre todas as abas.
+// O popupRedirectResolver é necessário para o "Continuar com Google" quando se usa initializeAuth.
+export const auth = initializeAuth(app, {
+  persistence: browserSessionPersistence,
+  popupRedirectResolver: browserPopupRedirectResolver,
+});
 export const db = getFirestore(app);
 
 // Em desenvolvimento, usa os emuladores locais (npm run emulators) em vez do projeto real.

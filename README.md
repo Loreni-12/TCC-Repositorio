@@ -288,3 +288,4 @@ Requisitos e modelagem: veja [docs/monografia/](docs/monografia/).
 | 2026-10-12 | Primeiro deploy (https://doe-mais-vida.web.app), rodapé com direitos autorais, PDF de conceitos em `docs/apresentacao/`. |
 | 2026-11-12 | Logo menor no círculo da abertura; pré-triagem com 4 seções e 14 critérios da Portaria GM/MS nº 158/2016 (65 testes); fotos da equipe. |
 | 2026-12-03 | Pré-triagem só com login: sem conta, a página abre o pop-up de cadastro e mostra um cartão no lugar do questionário (`acessoConta`, `TriagemBloqueada`; 71 testes). Testado no ramo `triagem-com-login` e publicado. |
+| 2026-12-03 | Login por aba (`browserSessionPersistence` em `lib/firebase.ts`): entrar numa aba não loga as outras, e fechar a aba encerra a sessão. Teste local no ramo `login-por-aba`, ainda não publicado. |

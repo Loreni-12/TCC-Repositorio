@@ -21,6 +21,14 @@
 - [x] Pré-triagem com login publicada no site e no GitHub em 2026-12-03.
 - [ ] Refazer o PDF de documentação (as linhas citadas da `TriagemPage` mudaram).
 
+## 2026-12-03 — Login por aba (teste local, não publicado)
+
+**Feito** (ramo `login-por-aba`)
+- `lib/firebase.ts` passou de `getAuth` (login compartilhado entre abas e guardado após fechar o navegador) para `initializeAuth` com `browserSessionPersistence` + `browserPopupRedirectResolver`. `services/auth.ts` (Quadro 1) não mudou.
+- Efeito: o login vale só na aba onde a pessoa entrou, continua ao recarregar e some ao fechar a aba. Quem já estava logado no site vai precisar entrar de novo uma vez.
+
+**Verificação:** lint ✔ · typecheck ✔ · test 71/71 ✔ · 6 verificações com duas abas no navegador (Edge + emuladores) + teste da pré-triagem sem falhas, sem erros no console. O "Continuar com Google" não foi testado automaticamente (o pop-up do Google não roda no teste).
+
 ## 2026-12-03 — Pré-triagem só com login (publicado)
 
 **Feito** (testado no ramo `triagem-com-login`, aprovado e publicado; regras do Firestore inalteradas)
