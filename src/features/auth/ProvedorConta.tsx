@@ -36,7 +36,8 @@ export function ProvedorConta({ children }: { children: ReactNode }) {
         }
       });
     }).catch((erro: unknown) => {
-      // Sem conexão ou configuração ausente: o site continua funcionando, só sem conta.
+      // Sem conexão ou configuração ausente: o site continua funcionando, só sem conta
+      // (e, portanto, sem a pré-triagem, que exige login).
       console.error("Não foi possível carregar o Firebase:", erro);
       if (!desmontado) setCarregando(false);
     });

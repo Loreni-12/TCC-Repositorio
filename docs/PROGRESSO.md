@@ -18,6 +18,17 @@
 - [ ] Zika e chikungunya: sem fonte oficial encontrada; equipe indicar a fonte se quiser incluir.
 - [ ] Máscaras de entrada (telefone) e toast de feedback: citados na lista do professor e ainda não implementados.
 - [ ] Projeto antigo `doemaisvidadb` não é mais usado — decidir se mantém ou exclui (pelo console; nada foi alterado nele).
+- [ ] Equipe aprovar a pré-triagem com login (ramo `triagem-com-login`) antes de juntar no `main` e publicar. Se aprovada, refazer o PDF de documentação (as linhas citadas da `TriagemPage` mudaram).
+
+## 2026-12-03 — Pré-triagem só com login (teste local, não publicado)
+
+**Feito** (ramo `triagem-com-login`; nada enviado ao GitHub nem ao site)
+- `features/auth/acesso.ts` (`acessoConta`): libera o questionário só com login e perfil completo (6 testes).
+- `components/triagem/TriagemBloqueada.tsx`: cartão no lugar do questionário com "Criar conta" e "Já tenho conta" (ou "Completar cadastro").
+- `TriagemPage`: sem login, abre o pop-up de cadastro uma vez. As respostas ficam num bloco que só existe com login e são descartadas ao sair.
+- Textos da inicial sem "sem cadastro": "Pré-triagem online e gratuita" e "É só entrar ou criar sua conta gratuita."
+
+**Verificação:** lint ✔ · typecheck ✔ · build ✔ · test 71/71 ✔ · 18 verificações no navegador (Edge + emuladores, computador e 390 px), sem erros no console.
 
 ## 2026-11-12 — Logo, novas perguntas da pré-triagem e fotos da equipe (publicado)
 

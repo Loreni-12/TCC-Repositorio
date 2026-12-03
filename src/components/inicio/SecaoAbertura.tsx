@@ -17,7 +17,7 @@ export function SecaoAbertura() {
       <Conteiner className="grid items-center gap-12 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-branco px-4 py-1.5 text-sm font-semibold text-vermelho">
-            <Droplet aria-hidden className="size-4" /> Pré-triagem online, gratuita e sem cadastro
+            <Droplet aria-hidden className="size-4" /> Pré-triagem online e gratuita
           </p>
           <h1 className="text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Doar sangue começa com <span className="text-vermelho">informação</span>.

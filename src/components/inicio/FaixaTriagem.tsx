@@ -18,7 +18,7 @@ export function FaixaTriagem() {
             <h2 id="titulo-faixa-triagem" className="text-3xl">
               Faça a pré-triagem antes de ir ao hemocentro
             </h2>
-            <p className="mt-3 text-branco/90">Leva poucos minutos e não precisa de cadastro.</p>
+            <p className="mt-3 text-branco/90">Leva poucos minutos. É só entrar ou criar sua conta gratuita.</p>
             <LinkBotao para={ROTAS.triagem.caminho} variante="claro" className="mt-6">
               Começar agora <ArrowRight aria-hidden className="size-4" />
             </LinkBotao>

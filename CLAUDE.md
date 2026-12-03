@@ -39,7 +39,7 @@ Fluxo de dependência obrigatório: **pages → components → features → serv
 | `src/app/` | roteador (`router.tsx`), `App` (ProvedorConta), `LayoutPrincipal` |
 | `src/pages/` | uma página por rota; só UI e composição |
 | `src/components/` | componentes visuais sem Firebase: `ui/`, `layout/`, `formulario/`, `inicio/` (seções), `conta/` (pop-up), `triagem/` |
-| `src/features/` | lógica por domínio: `triagem/` (datas, validação, verificarAptidao) e `auth/` (ProvedorConta, useConta, validação, erros) |
+| `src/features/` | lógica por domínio: `triagem/` (datas, validação, verificarAptidao) e `auth/` (ProvedorConta, useConta, acesso, validação, erros) |
 | `src/services/` | única camada que fala com Firebase: `auth.ts` (Quadro 1), `usuarios.ts` |
 | `src/lib/firebase.ts` | inicialização do Firebase + emuladores em dev |
 | `src/config/` | conteúdo configurável: `rotas` (+ seções), `links`, `fontes`, `criterios`, `informacoes`, `equipe` (com fotos) |
@@ -84,6 +84,7 @@ Não criar pastas/arquivos vazios só para "parecer organizado".
   - Em uso (`src/config/fontes.ts`): FAQ do Ministério da Saúde e **Portaria GM/MS nº 158/2016** (consolidada na PRC nº 5/2017, Anexo IV; texto em bvsms.saude.gov.br). Cada critério cita o artigo ou a tabela da Portaria em `trechoFonte`.
   - FAQ e Portaria divergentes: usar o prazo **mais longo**. Pedido da equipe sem fonte oficial (ex.: zika, chikungunya) **não entra**: avisar e pedir a fonte.
   - Mudou critério ou parâmetro: incrementar `VERSAO_CRITERIOS` (atual: `2026-11-12.1`) e atualizar os testes de `verificarAptidao`.
+- **Pré-triagem só com login** (pedido da equipe em 2026-12-03; ramo `triagem-com-login`, ainda não publicado): `acessoConta` libera o questionário só com login e perfil completo; sem conta, `/triagem` abre o pop-up de cadastro. Não escrever "sem cadastro" em textos do site.
 - **Nunca salvar respostas brutas** da triagem (LGPD — dado de saúde). Salvar só resultado, códigos de motivo, datas e versão dos critérios.
 - Links, telefones e endereços oficiais centralizados em `src/config/`, marcados "a verificar" até a equipe confirmar. **Nunca inventar URLs.**
 

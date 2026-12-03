@@ -10,11 +10,11 @@ Portal web informativo e motivacional sobre doação de sangue, com pré-triagem
 Roteiro rápido de avaliação, direto no site publicado:
 
 1. **Página inicial:** role a página, ou use o menu, para ver "Quem pode doar", "Agendamento" e "Sobre a equipe".
-2. **Pré-triagem:** clique em "Fazer pré-triagem", responda e veja o resultado (apto, inapto temporário ou inapto), com o motivo, a fonte oficial e a data para refazer. As respostas não são salvas (LGPD).
+2. **Pré-triagem:** clique em "Fazer pré-triagem". Sem login, abre o pop-up de cadastro. Depois de entrar, responda e veja o resultado (apto, inapto temporário ou inapto), com o motivo, a fonte oficial e a data para refazer. As respostas não são salvas (LGPD).
 3. **Cadastro e login:** clique em "Entrar", depois em "Criar conta" (ou "Continuar com Google"). O perfil é gravado no Cloud Firestore, e somente o próprio usuário consegue lê-lo, garantido pelas Security Rules.
 4. **Perfil:** depois de entrar, acesse https://doe-mais-vida.web.app/perfil para ver os dados salvos no banco.
 
-> **Estado atual:** site em página única (abertura, requisitos, agendamento e equipe), pré-triagem em página própria e conta (entrar/cadastrar) em pop-up. Histórico de pré-triagens no perfil ainda não implementado.
+> **Estado atual:** site em página única (abertura, requisitos, agendamento e equipe), pré-triagem em página própria (só para quem entrou na conta) e conta (entrar/cadastrar) em pop-up. Histórico de pré-triagens no perfil ainda não implementado.
 
 ## Objetivo
 
@@ -25,7 +25,7 @@ Informar a população sobre a doação de sangue, desfazer mitos, incentivar no
 | Funcionalidade | Status |
 |---|---|
 | Informações: requisitos, intervalos e impedimentos, com fonte | **pronta** (tabela de compatibilidade ABO/Rh planejada) |
-| Pré-triagem: questionário (apto / inapto temporário / inapto), orientação e data para refazer | **pronta** (salvar no perfil depende do login) |
+| Pré-triagem: questionário (apto / inapto temporário / inapto), orientação e data para refazer | **pronta**, só com login (salvar no histórico do perfil: planejado) |
 | Sobre a equipe (dados do TAP da monografia, com fotos) | **pronta** |
 | Entrar / Cadastro em pop-up (e-mail/senha e Google) + perfil no Firestore | **pronto** (regras ainda não publicadas) |
 | Perfil: histórico das triagens e data sugerida para reavaliar | planejada |
@@ -78,10 +78,10 @@ O ESLint impede importar o Firebase fora de `src/services/` e `src/lib/`.
 │   │   ├── conta/      # ModalConta (pop-up de entrar/cadastrar)
 │   │   ├── layout/     # Navbar, Rodape
 │   │   ├── formulario/ # CampoTexto, CampoOpcoes (acessíveis)
-│   │   └── triagem/    # formulário e cartão de resultado da pré-triagem
+│   │   └── triagem/    # formulário, cartão de resultado e TriagemBloqueada (sem login)
 │   ├── features/
 │   │   ├── triagem/    # datas, validarFormulario, verificarAptidao (+ testes)
-│   │   └── auth/       # ProvedorConta, useConta, validarConta, erros (+ testes)
+│   │   └── auth/       # ProvedorConta, useConta, acesso, validarConta, erros (+ testes)
 │   ├── services/       # única camada que fala com o Firebase: auth.ts, usuarios.ts
 │   ├── config/         # rotas, links oficiais, fontes, criterios da triagem
 │   ├── types/          # tipos compartilhados (triagem)
@@ -109,7 +109,7 @@ O site é uma **página única** com seções; só a pré-triagem e o perfil tê
 | `/#informacoes` | Quem pode doar: requisitos, intervalos, impedimentos | `components/inicio/SecaoInformacoes.tsx` (+ `FaixaTriagem`) |
 | `/#agendamento` | Como agendar no HEMOSC | `components/inicio/SecaoAgendamento.tsx` |
 | `/#equipe` | Sobre a equipe | `components/inicio/SecaoEquipe.tsx` |
-| `/triagem` | Pré-triagem (formulário + resultado) | `pages/TriagemPage.tsx` |
+| `/triagem` | Pré-triagem (formulário + resultado), só com login; sem conta, abre o pop-up de cadastro | `pages/TriagemPage.tsx` (+ `TriagemBloqueada`) |
 | `/perfil` | Dados da conta (área logada) | `pages/PerfilPage.tsx` |
 | pop-up | Entrar, criar conta, completar cadastro (Google) | `components/conta/ModalConta.tsx` |
 | qualquer outra | Página não encontrada | `pages/NaoEncontradaPage.tsx` |
@@ -118,10 +118,11 @@ Rotas, seções (âncoras) e itens do menu ficam em `src/config/rotas.ts`. Todas
 
 ### Pré-triagem: como funciona
 
-1. O formulário (`FormularioTriagemCampos`) coleta as respostas, que **ficam só no navegador**.
-2. `validarFormulario` confere os campos e converte para `RespostasTriagem`.
-3. `verificarAptidao` aplica os critérios de `src/config/criterios.ts` e devolve resultado, motivos, orientações e a data para refazer.
-4. Cada critério guarda o trecho literal da fonte oficial (FAQ do Ministério da Saúde ou Portaria GM/MS nº 158/2016, com o artigo) e a marcação `revisadoPelaEquipe`.
+1. `acessoConta` (`features/auth/acesso.ts`) só libera o questionário para quem entrou **e** completou o cadastro (com o consentimento LGPD). Sem login, a página abre o pop-up de cadastro uma vez e mostra `TriagemBloqueada` no lugar do questionário. Ao sair da conta, as respostas em andamento são descartadas.
+2. O formulário (`FormularioTriagemCampos`) coleta as respostas, que **ficam só no navegador**.
+3. `validarFormulario` confere os campos e converte para `RespostasTriagem`.
+4. `verificarAptidao` aplica os critérios de `src/config/criterios.ts` e devolve resultado, motivos, orientações e a data para refazer.
+5. Cada critério guarda o trecho literal da fonte oficial (FAQ do Ministério da Saúde ou Portaria GM/MS nº 158/2016, com o artigo) e a marcação `revisadoPelaEquipe`.
 
 O questionário tem 4 seções: **identificação, idade e peso** (inclui documento com foto); **condições no dia da doação** (bem-estar, alimentação, horas de sono, álcool); **doenças e sintomas recentes** (gripe com ou sem febre, diarreia, infecção tratada, hepatite, HIV/HTLV/hepatites B e C/Chagas, sífilis, malária, doenças crônicas graves, epilepsia, câncer, dengue); **últimos 12 meses** (tatuagem, gravidez, amamentação). Quando a FAQ e a Portaria divergem, vale o prazo mais longo. Zika e chikungunya não entraram por falta de fonte oficial.
 
@@ -286,3 +287,4 @@ Requisitos e modelagem: veja [docs/monografia/](docs/monografia/).
 | 2026-10-12 | Página única com seções fluidas, equipe (TAP), cadastro em pop-up (Firebase Auth + perfil), regras de `users/{uid}` com testes, Firebase carregado sob demanda (Firestore Lite). |
 | 2026-10-12 | Primeiro deploy (https://doe-mais-vida.web.app), rodapé com direitos autorais, PDF de conceitos em `docs/apresentacao/`. |
 | 2026-11-12 | Logo menor no círculo da abertura; pré-triagem com 4 seções e 14 critérios da Portaria GM/MS nº 158/2016 (65 testes); fotos da equipe. |
+| 2026-12-03 | Pré-triagem só com login: sem conta, a página abre o pop-up de cadastro e mostra um cartão no lugar do questionário (`acessoConta`, `TriagemBloqueada`; 71 testes). Teste local no ramo `triagem-com-login`, ainda não publicado. |
