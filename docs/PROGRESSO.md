@@ -21,9 +21,9 @@
 - [x] Pré-triagem com login publicada no site e no GitHub em 2026-12-03.
 - [ ] Refazer o PDF de documentação (as linhas citadas da `TriagemPage` mudaram).
 
-## 2026-12-03 — Login por aba (teste local, não publicado)
+## 2026-12-03 — Login por aba (publicado)
 
-**Feito** (ramo `login-por-aba`)
+**Feito** (testado no ramo `login-por-aba`, aprovado e publicado; regras do Firestore inalteradas)
 - `lib/firebase.ts` passou de `getAuth` (login compartilhado entre abas e guardado após fechar o navegador) para `initializeAuth` com `browserSessionPersistence` + `browserPopupRedirectResolver`. `services/auth.ts` (Quadro 1) não mudou.
 - Efeito: o login vale só na aba onde a pessoa entrou, continua ao recarregar e some ao fechar a aba. Quem já estava logado no site vai precisar entrar de novo uma vez.
 
