@@ -287,4 +287,4 @@ Requisitos e modelagem: veja [docs/monografia/](docs/monografia/).
 | 2026-10-12 | Página única com seções fluidas, equipe (TAP), cadastro em pop-up (Firebase Auth + perfil), regras de `users/{uid}` com testes, Firebase carregado sob demanda (Firestore Lite). |
 | 2026-10-12 | Primeiro deploy (https://doe-mais-vida.web.app), rodapé com direitos autorais, PDF de conceitos em `docs/apresentacao/`. |
 | 2026-11-12 | Logo menor no círculo da abertura; pré-triagem com 4 seções e 14 critérios da Portaria GM/MS nº 158/2016 (65 testes); fotos da equipe. |
-| 2026-12-03 | Pré-triagem só com login: sem conta, a página abre o pop-up de cadastro e mostra um cartão no lugar do questionário (`acessoConta`, `TriagemBloqueada`; 71 testes). Teste local no ramo `triagem-com-login`, ainda não publicado. |
+| 2026-12-03 | Pré-triagem só com login: sem conta, a página abre o pop-up de cadastro e mostra um cartão no lugar do questionário (`acessoConta`, `TriagemBloqueada`; 71 testes). Testado no ramo `triagem-com-login` e publicado. |

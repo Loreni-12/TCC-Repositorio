@@ -84,7 +84,7 @@ Não criar pastas/arquivos vazios só para "parecer organizado".
   - Em uso (`src/config/fontes.ts`): FAQ do Ministério da Saúde e **Portaria GM/MS nº 158/2016** (consolidada na PRC nº 5/2017, Anexo IV; texto em bvsms.saude.gov.br). Cada critério cita o artigo ou a tabela da Portaria em `trechoFonte`.
   - FAQ e Portaria divergentes: usar o prazo **mais longo**. Pedido da equipe sem fonte oficial (ex.: zika, chikungunya) **não entra**: avisar e pedir a fonte.
   - Mudou critério ou parâmetro: incrementar `VERSAO_CRITERIOS` (atual: `2026-11-12.1`) e atualizar os testes de `verificarAptidao`.
-- **Pré-triagem só com login** (pedido da equipe em 2026-12-03; ramo `triagem-com-login`, ainda não publicado): `acessoConta` libera o questionário só com login e perfil completo; sem conta, `/triagem` abre o pop-up de cadastro. Não escrever "sem cadastro" em textos do site.
+- **Pré-triagem só com login** (pedido da equipe e publicado em 2026-12-03): `acessoConta` libera o questionário só com login e perfil completo; sem conta, `/triagem` abre o pop-up de cadastro. Não escrever "sem cadastro" em textos do site.
 - **Nunca salvar respostas brutas** da triagem (LGPD — dado de saúde). Salvar só resultado, códigos de motivo, datas e versão dos critérios.
 - Links, telefones e endereços oficiais centralizados em `src/config/`, marcados "a verificar" até a equipe confirmar. **Nunca inventar URLs.**
 

@@ -18,11 +18,12 @@
 - [ ] Zika e chikungunya: sem fonte oficial encontrada; equipe indicar a fonte se quiser incluir.
 - [ ] Máscaras de entrada (telefone) e toast de feedback: citados na lista do professor e ainda não implementados.
 - [ ] Projeto antigo `doemaisvidadb` não é mais usado — decidir se mantém ou exclui (pelo console; nada foi alterado nele).
-- [ ] Equipe aprovar a pré-triagem com login (ramo `triagem-com-login`) antes de juntar no `main` e publicar. Se aprovada, refazer o PDF de documentação (as linhas citadas da `TriagemPage` mudaram).
+- [x] Pré-triagem com login publicada no site e no GitHub em 2026-12-03.
+- [ ] Refazer o PDF de documentação (as linhas citadas da `TriagemPage` mudaram).
 
-## 2026-12-03 — Pré-triagem só com login (teste local, não publicado)
+## 2026-12-03 — Pré-triagem só com login (publicado)
 
-**Feito** (ramo `triagem-com-login`; nada enviado ao GitHub nem ao site)
+**Feito** (testado no ramo `triagem-com-login`, aprovado e publicado; regras do Firestore inalteradas)
 - `features/auth/acesso.ts` (`acessoConta`): libera o questionário só com login e perfil completo (6 testes).
 - `components/triagem/TriagemBloqueada.tsx`: cartão no lugar do questionário com "Criar conta" e "Já tenho conta" (ou "Completar cadastro").
 - `TriagemPage`: sem login, abre o pop-up de cadastro uma vez. As respostas ficam num bloco que só existe com login e são descartadas ao sair.
